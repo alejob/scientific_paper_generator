@@ -1,37 +1,85 @@
 # Scientific Paper Generator (SPG)
-Project to generate in the most standard way a scientific paper by guiding the user by questions to fullfill. 
 
-Use
----
+Scientific Paper Generator is a small command-line helper that turns a guided
+questionnaire into a standard LaTeX draft of a scientific paper. It asks for the
+core pieces of a manuscript (title, authors, abstract, introduction, methods,
+results, discussion, conclusions, and acknowledgments), places the answers in the
+right sections, and optionally compiles the result to PDF.
 
-(IN DEVELOPMENT, many options still not available, including the automatic .tex creation)
-Just answer the questions and choose your journal format (currently just "draft paper"). The program will create a .tex file with the choosen format and will create a pdf file. The output text are just the answers in the right position on the paper.
+The goal is not to replace the author. SPG creates a structured first draft so
+that roughly three quarters of the paper is already organized; the remaining work
+is to connect the text naturally, add figures/tables/references, and check every
+scientific detail.
 
-The purpose of SPG is to help you to have a 3/4 already paper in a simple way. The 1/4 of the paper is up to you (connect in a human way the text, put figure, and check any detail).
+## Features
 
-I expect in the future to add some Natural Language Processing and machine learning to automatize the paper generation.
+- Interactive questionnaire for a complete draft-paper structure.
+- `draft` paper format that writes `output/draft.tex`.
+- Optional PDF generation when `pdflatex` is installed.
+- JSON answer-file support for repeatable, non-interactive generation.
+- Sample answer generation for testing or as a starting point.
 
-Any suggest and improve is accepted.
+## Dependencies
 
+Required:
 
-Dependencies
-------------
-texlive
+- Python 3.10 or newer.
 
-texlive-humanities
+Optional, for PDF output:
 
+- A LaTeX distribution that provides `pdflatex` (for example TeX Live).
 
-User's manual
--------------
-To create your paper use:
+## Usage
 
-`make paper_format`
+Create a paper interactively:
 
-where _paper_format_ is the chosen format. The output will be saved
-in the _output_ directory
+```sh
+make draft
+```
 
-Ex:
+or run the script directly:
 
-`make draft` 
+```sh
+python3 spg.py draft
+```
 
-creates _draft.pdf_ in _output_ directory.
+The generated LaTeX file is saved as:
+
+```text
+output/draft.tex
+```
+
+If `pdflatex` is available, SPG also creates:
+
+```text
+output/draft.pdf
+```
+
+### Non-interactive usage
+
+Create a sample answers file:
+
+```sh
+python3 spg.py --sample-answers output/sample_answers.json
+```
+
+Generate a draft from a JSON answers file without compiling a PDF:
+
+```sh
+python3 spg.py draft --answers output/sample_answers.json --tex-only
+```
+
+Generate a draft from a JSON answers file and compile the PDF if `pdflatex` is
+installed:
+
+```sh
+python3 spg.py draft --answers output/sample_answers.json
+```
+
+## Development status
+
+SPG currently supports one format: `draft`. Future improvements can add journal-
+specific templates, figure/reference management, richer validation, and optional
+Natural Language Processing support to improve the generated prose.
+
+Suggestions and improvements are welcome.
