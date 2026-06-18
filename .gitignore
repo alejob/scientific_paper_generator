@@ -1,1 +1,8 @@
 *~
+__pycache__/
+*.py[cod]
+output/*.aux
+output/*.log
+output/*.out
+output/*.tex
+output/sample_answers.json
